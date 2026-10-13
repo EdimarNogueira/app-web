@@ -93,7 +93,7 @@ Verificação: `java -version` e `javac -version` → **25.0.4.1** (Temurin LTS)
 | Etapa | Descrição | Status |
 |---|---|---|
 | 0 | Instalação do Git Bash (Git 2.55) e configuração do Git | Concluída |
-| 1 | Ambiente (JDK, Docker, PostgreSQL) e geração do projeto | Em andamento |
+| 1 | Ambiente (JDK 25, Docker, PostgreSQL 18, DBeaver) e geração do projeto | Concluída |
 | 2 | Entidade `Usuario` + migration | Pendente |
 | 3 | Cadastro de usuário | Pendente |
 | 4 | Login/logout com Spring Security | Pendente |
