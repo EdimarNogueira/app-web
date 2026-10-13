@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Criar conta</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <style>.erro { color: #c62828; }</style>
+</head>
+<body>
+<main class="container" style="max-width: 480px; padding-top: 3rem">
+    <h1>Criar conta</h1>
+
+    <article th:if="${param.sucesso}">
+        ✅ Cadastro realizado com sucesso! Agora você já pode fazer login.
+    </article>
+
+    <form th:action="@{/cadastro}" th:object="${form}" method="post" novalidate>
+        <label>Nome
+            <input type="text" th:field="*{nome}">
+            <small class="erro" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></small>
+        </label>
+
+        <label>E-mail
+            <input type="email" th:field="*{email}">
+            <small class="erro" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+        </label>
+
+        <label>Senha
+            <input type="password" th:field="*{senha}">
+            <small class="erro" th:if="${#fields.hasErrors('senha')}" th:errors="*{senha}"></small>
+        </label>
+
+        <label>Confirmar senha
+            <input type="password" th:field="*{confirmacaoSenha}">
+            <small class="erro" th:if="${#fields.hasErrors('confirmacaoSenha')}" th:errors="*{confirmacaoSenha}"></small>
+        </label>
+
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <p>Já tem conta? <a th:href="@{/login}">Entrar</a></p>
+</main>
+</body>
+</html>

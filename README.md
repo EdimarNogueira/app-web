@@ -73,9 +73,9 @@ Verificação: `java -version` e `javac -version` → **25.0.4.1** (Temurin LTS)
 | ID | Requisito | Status |
 |---|---|---|
 | RF01 | O sistema deve permitir o cadastro de usuário (nome, e-mail, senha) | Planejado |
-| RF02 | O sistema deve permitir login com e-mail e senha | Planejado |
-| RF03 | O sistema deve permitir logout | Planejado |
-| RF04 | Apenas usuários autenticados acessam a área restrita | Planejado |
+| RF02 | O sistema deve permitir login com e-mail e senha | Implementado |
+| RF03 | O sistema deve permitir logout | Implementado |
+| RF04 | Apenas usuários autenticados acessam a área restrita | Implementado |
 
 ## 4. Requisitos não funcionais
 
@@ -96,7 +96,7 @@ Verificação: `java -version` e `javac -version` → **25.0.4.1** (Temurin LTS)
 | 1 | Ambiente (JDK 25, Docker, PostgreSQL 18, DBeaver) e geração do projeto | Concluída |
 | 2 | Entidade `Usuario` + migration | Concluída |
 | 3 | Cadastro de usuário | Pendente |
-| 4 | Login/logout com Spring Security | Pendente |
+| 4 | Login/logout com Spring Security | Concluída |
 | 5 | Área restrita, testes e Docker | Pendente |
 
 ---

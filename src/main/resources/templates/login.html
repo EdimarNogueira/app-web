@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <style>.erro { color: #c62828; } .ok { color: #2e7d32; }</style>
+</head>
+<body>
+<main class="container" style="max-width: 480px; padding-top: 3rem">
+    <h1>Entrar</h1>
+
+    <p class="ok"   th:if="${param.cadastrado}">✅ Cadastro realizado! Faça login para continuar.</p>
+    <p class="ok"   th:if="${param.logout}">Você saiu do sistema.</p>
+    <p class="erro" th:if="${param.error}">E-mail ou senha inválidos.</p>
+
+    <form th:action="@{/login}" method="post">
+        <label>E-mail
+            <input type="email" name="email" required autofocus>
+        </label>
+        <label>Senha
+            <input type="password" name="senha" required>
+        </label>
+        <button type="submit">Entrar</button>
+    </form>
+
+    <p>Não tem conta? <a th:href="@{/cadastro}">Cadastre-se</a></p>
+</main>
+</body>
+</html>

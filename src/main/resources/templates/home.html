@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Área restrita</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+<body>
+<main class="container" style="max-width: 640px; padding-top: 3rem">
+    <h1 th:text="|Olá, ${usuario.nome}!|">Olá!</h1>
+    <article>
+        <p><strong>E-mail:</strong> <span th:text="${usuario.email}"></span></p>
+        <p><strong>Cadastrado em:</strong>
+           <span th:text="${#temporals.format(usuario.criadoEm, 'dd/MM/yyyy HH:mm')}"></span></p>
+    </article>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="secondary">Sair</button>
+    </form>
+</main>
+</body>
+</html>
