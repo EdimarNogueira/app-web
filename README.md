@@ -62,6 +62,7 @@ Verificação: `java -version` e `javac -version` → **25.0.4.1** (Temurin LTS)
 | Segurança | Spring Security + BCrypt | Auth do Laravel / `password_hash()` |
 | Banco de dados | PostgreSQL 18 (Docker) | MySQL / PostgreSQL |
 | Servidor | Tomcat embutido | Apache/Nginx + PHP-FPM |
+| Testes | JUnit 5 + Mockito + Testcontainers | PHPUnit / Pest + Mockery |
 
 ### Dependências do Spring Initializr
 `web`, `thymeleaf`, `security`, `data-jpa`, `postgresql`, `validation`, `flyway`, `devtools`
@@ -97,7 +98,8 @@ Verificação: `java -version` e `javac -version` → **25.0.4.1** (Temurin LTS)
 | 2 | Entidade `Usuario` + migration | Concluída |
 | 3 | Cadastro de usuário | Concluída |
 | 4 | Login/logout com Spring Security | Concluída |
-| 5 | Área restrita, testes e Docker | Pendente |
+| 5 | Testes automatizados (JUnit 5, Mockito, Testcontainers) | Concluída |
+| 6 | Aplicação em Docker (Dockerfile + Docker Compose) | Pendente |
 
 ---
 
