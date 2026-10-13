@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: appdb
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:                       # considera o banco "pronto" só quando aceita conexões
+      test: ["CMD-SHELL", "pg_isready -U app -d appdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .                           # usa o Dockerfile desta pasta
+    ports:
+      - "127.0.0.1:8081:8080"
+    environment:                       # sobrescreve o application.properties
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/appdb
+      SPRING_DATASOURCE_USERNAME: app
+      SPRING_DATASOURCE_PASSWORD: app
+    depends_on:
+      db:
+        condition: service_healthy     # só sobe a app depois do banco estar pronto
+
+volumes:
+  db-data:

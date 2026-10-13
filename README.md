@@ -99,7 +99,7 @@ Verificação: `java -version` e `javac -version` → **25.0.4.1** (Temurin LTS)
 | 3 | Cadastro de usuário | Concluída |
 | 4 | Login/logout com Spring Security | Concluída |
 | 5 | Testes automatizados (JUnit 5, Mockito, Testcontainers) | Concluída |
-| 6 | Aplicação em Docker (Dockerfile + Docker Compose) | Pendente |
+| 6 | Aplicação em Docker (Dockerfile + Docker Compose) | Concluída |
 
 ---
 
@@ -114,3 +114,21 @@ docker start pg-app
 ```
 
 Acesse: http://localhost:8080
+
+### Rodar tudo com Docker Compose (app + banco)
+
+```bash
+docker compose up --build -d   # sobe
+docker compose logs -f app     # acompanha o log
+docker compose down            # para
+```
+
+Acesse: http://localhost:8081
+
+> A porta é publicada só no IPv4 (`127.0.0.1:8081:8080`): no Windows, o encaminhamento IPv6 do Docker Desktop pode travar o navegador.
+
+### Rodar os testes
+
+```bash
+./mvnw test   # requer o Docker Desktop aberto (Testcontainers)
+```
