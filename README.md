@@ -82,9 +82,9 @@ Verificação: `java -version` e `javac -version` → **25.0.4.1** (Temurin LTS)
 | ID | Requisito | Status |
 |---|---|---|
 | RNF01 | Senhas armazenadas com hash BCrypt (nunca em texto puro) | Planejado |
-| RNF02 | E-mail do usuário deve ser único | Planejado |
+| RNF02 | E-mail do usuário deve ser único | Implementado (constraint UNIQUE) |
 | RNF03 | Validação dos dados do formulário no servidor | Planejado |
-| RNF04 | Estrutura do banco versionada por migrations (Flyway) | Planejado |
+| RNF04 | Estrutura do banco versionada por migrations (Flyway) | Implementado |
 
 ---
 
@@ -94,7 +94,7 @@ Verificação: `java -version` e `javac -version` → **25.0.4.1** (Temurin LTS)
 |---|---|---|
 | 0 | Instalação do Git Bash (Git 2.55) e configuração do Git | Concluída |
 | 1 | Ambiente (JDK 25, Docker, PostgreSQL 18, DBeaver) e geração do projeto | Concluída |
-| 2 | Entidade `Usuario` + migration | Pendente |
+| 2 | Entidade `Usuario` + migration | Concluída |
 | 3 | Cadastro de usuário | Pendente |
 | 4 | Login/logout com Spring Security | Pendente |
 | 5 | Área restrita, testes e Docker | Pendente |
